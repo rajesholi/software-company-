@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aetonet Software Company</title>
+
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f7f9fc;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      background-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #0b5ed7;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 16px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .nav-links a:hover {
+      color: #0b5ed7;
+    }
+
+    .contact-btn {
+      background-color: #0b5ed7;
+      color: white !important;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    /* Hero Section - Z Layout */
+    .hero {
+      max-width: 1200px;
+      margin: auto;
+      padding: 80px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 48px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #111827;
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    .hero-content button {
+      background-color: #0b5ed7;
+      color: white;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .hero-content button:hover {
+      background-color: #0847a6;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* About Section - Full Photo Layout */
+    .about {
+      background-image: linear-gradient(
+          rgba(0, 0, 0, 0.65),
+          rgba(0, 0, 0, 0.65)
+        ),
+        url("https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 100px 20px;
+      text-align: center;
+    }
+
+    .about-content {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .about h2 {
+      font-size: 38px;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      font-size: 18px;
+      color: #f1f1f1;
+    }
+
+    /* Common Section Style */
+    section {
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #666;
+      font-size: 17px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .service-card {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .service-card h3 {
+      color: #0b5ed7;
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .service-card p {
+      color: #555;
+      font-size: 15px;
+    }
+
+    /* Portfolio */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .project-card {
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .project-card-content {
+      padding: 25px;
+    }
+
+    .project-card-content h3 {
+      margin-bottom: 10px;
+      color: #111827;
+    }
+
+    .project-card-content p {
+      color: #555;
+      font-size: 15px;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background-color: #eef4ff;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .testimonial-card {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .testimonial-card p {
+      color: #555;
+      margin-bottom: 18px;
+      font-style: italic;
+    }
+
+    .testimonial-card h4 {
+      color: #0b5ed7;
+    }
+
+    /* Contact */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-info {
+      background-color: #0b5ed7;
+      color: white;
+      padding: 35px;
+      border-radius: 12px;
+    }
+
+    .contact-info h3 {
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      margin-bottom: 15px;
+    }
+
+    .contact-form {
+      background-color: white;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .contact-form textarea {
+      height: 130px;
+      resize: none;
+    }
+
+    .contact-form button {
+      width: 100%;
+      background-color: #0b5ed7;
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .contact-form button:hover {
+      background-color: #0847a6;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #111827;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .social-links {
+      margin-top: 15px;
+    }
+
+    .social-links a {
+      margin: 0 10px;
+      color: #ddd;
+    }
+
+    .social-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .hero,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .portfolio-grid,
+      .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-content h1 {
+        font-size: 38px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .services-grid,
+      .portfolio-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content h1 {
+        font-size: 32px;
+      }
+
+      .about h2,
+      .section-title h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 1. Header -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Aetonet</div>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact" class="contact-btn">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 2. Hero Section - Z Layout -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>We Build Modern Software Solutions</h1>
+      <p>
+        Aetonet is a software company that helps businesses grow through
+        websites, mobile apps, cloud solutions, and custom software systems.
+      </p>
+      <button onclick="location.href='#contact'">Get Started</button>
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80"
+        alt="Software development team"
+      />
+    </div>
+  </section>
+
+  <!-- 3. About Section - Full Photo Layout -->
+  <section class="about" id="about">
+    <div class="about-content">
+      <h2>About Our Company</h2>
+      <p>
+        We are a passionate software development company focused on building
+        reliable, scalable, and user-friendly digital products. Our mission is
+        to help startups, schools, organizations, and businesses transform their
+        ideas into powerful software solutions.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Services</h2>
+        <p>We provide professional IT and software development services.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Web Development</h3>
+          <p>
+            We build responsive, fast, and modern websites for companies,
+            schools, churches, and organizations.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Mobile App Development</h3>
+          <p>
+            We develop Android and iOS mobile apps with clean design and smooth
+            user experience.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>UI/UX Design</h3>
+          <p>
+            We design beautiful and user-friendly interfaces for websites,
+            dashboards, and mobile applications.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <h3>Cloud Solutions</h3>
+          <p>
+            We help businesses deploy, manage, and scale applications using
+            modern cloud technologies.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Portfolio Section -->
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Portfolio</h2>
+        <p>Some sample projects developed by our team.</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="project-card">
+          <img
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
+            alt="Business website"
+          />
+          <div class="project-card-content">
+            <h3>Business Website</h3>
+            <p>
+              A professional website for a business company with service pages
+              and contact form.
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img
+            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80"
+            alt="Dashboard system"
+          />
+          <div class="project-card-content">
+            <h3>Admin Dashboard</h3>
+            <p>
+              A powerful dashboard system for managing users, reports, and
+              business data.
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img
+            src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&q=80"
+            alt="Mobile app"
+          />
+          <div class="project-card-content">
+            <h3>Mobile Application</h3>
+            <p>
+              A modern mobile application with clean UI and smooth user
+              experience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Testimonials Section -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <h2>Client Feedback</h2>
+        <p>What our clients say about our work.</p>
+      </div>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p>
+            “Aetonet delivered our website on time with a clean and professional
+            design. We are very satisfied.”
+          </p>
+          <h4>- Ramesh Sharma</h4>
+        </div>
+
+        <div class="testimonial-card">
+          <p>
+            “Their team understood our business needs and built a system that
+            made our work easier.”
+          </p>
+          <h4>- Anita Thapa</h4>
+        </div>
+
+        <div class="testimonial-card">
+          <p>
+            “Professional, friendly, and skilled team. I highly recommend their
+            software services.”
+          </p>
+          <h4>- Suman Rai</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Have a project idea? Let’s work together.</p>
+      </div>
+
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>Get In Touch</h3>
+          <p><strong>Address:</strong> Kathmandu, Nepal</p>
+          <p><strong>Email:</strong> IT Company@aetonet.com</p>
+          <p><strong>Phone:</strong> +977-9828071794</p>
+          <p>
+            We are ready to help you build websites, apps, and custom software
+            for your business.
+          </p>
+        </div>
+
+        <form class="contact-form">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <input type="text" placeholder="Subject" required />
+          <textarea placeholder="Your Message" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Footer -->
+  <footer>
+    <p>&copy; 2026 Aetonet Software Company. All Rights Reserved.</p>
+
+    <div class="social-links">
+      <a href="https://www.facebook.com/">Facebook</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+      <a href="https://github.com/rajesholi">GitHub</a>
+    </div>
+  </footer>
+
+</body>
+</html>
